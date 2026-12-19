@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineSphere | Movie Experience</title>
+    <link rel="stylesheet" href="style.css?v=polish1">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <a href="#home" class="logo">
+            Cine<span>Sphere</span>
+        </a>
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#movies">Movies</a>
+            <a href="#food">Food & Drinks</a>
+            <a href="#about">About</a>
+            <a href="#my-bookings">My Bookings</a>
+            <a href="admin-login.html">Admin Panel</a>
+        </nav>
+    </header>
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="hero-subtitle">WELCOME TO CINEMASPHERE</p>
+            <h1>
+                Experience Movies
+                <span>Like Never Before</span>
+            </h1>
+            <p>
+                Discover amazing movies, choose your favourite seats
+                and enjoy an unforgettable cinema experience.
+            </p>
+            <a href="#movies" class="gold-button">
+                Explore Movies
+            </a>
+        </div>
+    </section>
+    <!-- CATEGORIES -->
+    <section class="categories section" id="categories">
+        <div class="section-heading">
+            <p>EXPLORE BY GENRE</p>
+            <h2>Movie Categories</h2>
+        </div>
+        <div class="category-buttons" id="category-buttons">
+            <button type="button" class="category-btn active" data-category="All">
+                All Movies
+            </button>
+            <button type="button" class="category-btn" data-category="Action & Adventure">
+                Action & Adventure
+            </button>
+            <button type="button" class="category-btn" data-category="Comedy">
+                Comedy
+            </button>
+            <button type="button" class="category-btn" data-category="Animation & Family">
+                Animation & Family
+            </button>
+            <button type="button" class="category-btn" data-category="Drama & Romance">
+                Drama & Romance
+            </button>
+            <button type="button" class="category-btn" data-category="Thriller, Crime & Mystery">
+                Thriller, Crime & Mystery
+            </button>
+        </div>
+    </section>
+    <!-- NOW SHOWING MOVIES -->
+    <section class="movies-section section" id="movies">
+        <div class="section-heading">
+            <p>FIND YOUR NEXT FAVOURITE</p>
+            <h2>Now Showing</h2>
+        </div>
+        <div class="movie-search-wrapper">
+            <input
+                type="search"
+                id="movie-search"
+                placeholder="Search movies..."
+                aria-label="Search movies"
+            >
+        </div>
+        <div id="recent-section" hidden><h3 class="recent-heading">Recent Releases</h3><div class="movie-container" id="recent-container"></div></div>
+        <div class="movie-container" id="movie-container">
+            <!-- Movies are displayed by JavaScript -->
+        </div>
+    </section>
+    <!-- UPCOMING MOVIES -->
+    <section class="upcoming-section section" id="upcoming">
+        <div class="section-heading">
+            <p>COMING SOON</p>
+            <h2>Upcoming Movies</h2>
+        </div>
+        <div class="upcoming-container" id="upcoming-container">
+            <!-- Upcoming movies are displayed by JavaScript -->
+        </div>
+    </section>
+    <!-- FOOD AND DRINKS -->
+    <section class="food-section section" id="food">
+        <div class="section-heading">
+            <p>MAKE YOUR EXPERIENCE BETTER</p>
+            <h2>Food & Drinks</h2>
+        </div>
+        <div class="food-container" id="food-container">
+            <!-- Food items are displayed by JavaScript -->
+        </div>
+    </section>
+    <!-- ABOUT -->
+    <section class="about-section section" id="about">
+
+        <div class="section-heading">
+            <p>ABOUT US</p>
+            <h2>Welcome to CineSphere</h2>
+        </div>
+
+        <div class="about-content">
+            <p>
+                CineSphere is a smart cinema management experience
+                designed to make movie booking simple and convenient.
+                Explore movies, select your preferred cinema branch
+                and hall, choose your seats and enjoy your favourite
+                food and drinks.
+            </p>
+        </div>
+
+    </section>
+    <!-- MY BOOKINGS -->
+    <section class="bookings-section section" id="my-bookings">
+
+        <div class="section-heading">
+            <p>YOUR CINEMA EXPERIENCE</p>
+            <h2>My Bookings</h2>
+        </div>
+
+        <div class="booking-search-wrapper">
+
+            <input
+                type="search"
+                id="booking-search"
+                placeholder="Enter your phone number"
+                aria-label="Search your bookings"
+            >
+
+            <button type="button" class="gold-button" id="find-bookings">
+                Find Bookings
+            </button>
+
+        </div>
+
+        <p id="booking-notice" class="schedule-note" role="status"></p>
+        <div class="booking-history" id="booking-history">
+            <!-- Booking history is displayed by JavaScript -->
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+            <h2>Cine<span>Sphere</span></h2>
+
+            <p>
+                Your destination for movies, entertainment
+                and unforgettable cinema experiences.
+            </p>
+
+            <p class="copyright">
+                &copy; 2026 CineSphere. All Rights Reserved.
+            </p>
+        </div>
+
+    </footer>
+
+
+    <div class="modal" id="schedule-modal" role="dialog" aria-modal="true" aria-labelledby="schedule-title">
+        <div class="modal-content schedule-content">
+            <button type="button" class="close-modal" id="close-schedule" aria-label="Close schedule">&times;</button>
+            <div class="modal-heading"><h2 id="schedule-title">Movie Showtimes</h2><p id="schedule-summary" role="status"></p></div>
+            <div id="movie-schedule"></div>
+        </div>
+    </div>
+    <!-- BOOKING MODAL -->
+    <div class="modal" id="booking-modal">
+
+        <div class="modal-content">
+
+            <button
+                type="button"
+                class="close-modal"
+                id="close-modal"
+                aria-label="Close booking window"
+            >
+                &times;
+            </button>
+
+            <div class="modal-heading">
+                <p>RESERVE YOUR SEATS</p>
+                <h2 id="booking-movie-title">Movie Booking</h2>
+                <p id="booking-movie-price">Ticket Price: Rs. 0</p>
+            </div>
+            <!-- CUSTOMER INFORMATION -->
+            <div class="booking-form-section">
+                <h3>Customer Information</h3>
+                <label for="customer-name">Full Name</label>
+                <input
+                    type="text"
+                    id="customer-name"
+                    placeholder="Enter your full name"
+                    required
+                >
+                <label for="customer-phone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="customer-phone"
+                    placeholder="Enter your phone number"
+                    required
+                >
+            </div>
+            <!-- BRANCH AND HALL -->
+            <div class="booking-form-section">
+                <h3>Select Cinema</h3>
+                <p class="schedule-note">Availability depends on your movie and booking date.</p>
+                <label for="branch-select">Cinema Branch</label>
+                <select id="branch-select" required><option value="">Loading branches…</option></select>
+                <label for="hall-select">Cinema Hall</label>
+                <select id="hall-select" required disabled><option value="">Select Hall</option></select>
+            </div>
+            <!-- DATE AND TIME -->
+            <div class="booking-form-section">
+                <h3>Booking Schedule</h3>
+                <label for="booking-date">Booking Date</label>
+                <input
+                    type="date"
+                    id="booking-date"
+                    required
+                >
+                <label for="show-time">Show Time</label>
+                <select id="show-time" required><option value="">Select Show Time</option></select>
+                <p id="schedule-message" class="schedule-note" role="status"></p>
+            </div>
+            <!-- SEAT SELECTION -->
+            <div class="booking-form-section">
+                <h3>Select Your Seats</h3>
+                <div class="screen">
+                    SCREEN
+                </div>
+                <div class="seat-container" id="seat-container">
+                    <!-- Seats are generated by JavaScript -->
+                </div>
+                <div class="seat-legend">
+                    <span>Available</span>
+                    <span>Selected</span>
+                    <span>Booked</span>
+                </div>
+            </div>
+            <!-- FOOD SELECTION -->
+            <div class="booking-form-section">
+                <h3>Food & Drinks</h3>
+                <div class="booking-food" id="booking-food">
+                    <!-- Food selection is generated by JavaScript -->
+                </div>
+            </div>
+            <!-- BILL SUMMARY -->
+            <div class="booking-summary">
+                <h3>Booking Summary</h3>
+                <div class="total-row">
+                    <span>Ticket Total</span>
+                    <span id="ticket-total">Rs. 0</span>
+                </div>
+                <div class="total-row">
+                    <span>Food Total</span>
+                    <span id="food-total">Rs. 0</span>
+                </div>
+                <div class="total-row grand-total-row">
+                    <strong>Grand Total</strong>
+                    <strong id="grand-total">Rs. 0</strong>
+                </div>
+            </div>
+            <div class="booking-form-section">
+                <h3>Payment</h3>
+                <p class="schedule-note">Demo checkout only — no real money or payment credentials required.</p>
+                <label for="payment-method">Payment Method</label>
+                <select id="payment-method">
+                    <option value="JazzCash">JazzCash (demo)</option>
+                    <option value="Easypaisa">Easypaisa (demo)</option>
+                    <option value="Card">Debit / Credit Card (demo)</option>
+                    <option value="Counter">Pay at Counter</option>
+                </select>
+                <div id="payment-outcome-group">
+                    <label for="payment-outcome">Demo Payment Result</label>
+                    <select id="payment-outcome"><option value="success">Simulate successful payment</option><option value="failure">Simulate declined payment</option></select>
+                </div>
+            </div>
+            <!-- CONFIRM BOOKING -->
+            <button
+                type="button"
+                class="gold-button confirm-booking"
+                id="confirm-booking" disabled
+            >
+                Pay &amp; Confirm Booking
+            </button>
+            <p id="booking-message" role="status"></p>
+        </div>
+    </div>
+    <!-- JAVASCRIPT -->
+    <script src="api-client.js"></script>
+    <script src="script.js?v=polish1"></script>
+</body>
+</html>

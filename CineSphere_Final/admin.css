@@ -1,0 +1,437 @@
+:root {
+    --bg: #100D24;
+    --dark: #0B091A;
+    --card: #1C1735;
+    --card-light: #251E43;
+    --gold: #D4AF37;
+    --gold-light: #F2D675;
+    --white: #F5F5F5;
+    --muted: #B8B3C9;
+    --red: #E05252;
+    --green: #39B878;
+    --border: rgba(212, 175, 55, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* HEADER */
+
+.admin-header {
+    background: var(--dark);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.admin-logo h1 {
+    color: var(--white);
+    font-size: 27px;
+    letter-spacing: 1px;
+}
+
+.admin-logo h1 span {
+    color: var(--gold);
+}
+
+.admin-logo p {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.admin-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.admin-nav a,
+.admin-nav button {
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    padding: 9px 17px;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.admin-nav a:hover,
+.admin-nav button:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+/* MAIN CONTAINER */
+
+.admin-container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 35px auto;
+}
+
+.admin-container h2 {
+    color: var(--gold);
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.admin-container h3 {
+    color: var(--gold-light);
+    margin: 25px 0 12px;
+    font-size: 18px;
+}
+
+/* DASHBOARD */
+
+.dashboard-section {
+    margin-bottom: 35px;
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 23px;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+}
+
+.stat-card h3 {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 12px;
+}
+
+.stat-card p {
+    color: var(--gold);
+    font-size: 29px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* SECTIONS */
+
+.admin-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.admin-section h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+}
+
+/* FORMS */
+
+#movie-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.booking-search-wrapper input {
+    width: 100%;
+    padding: 12px;
+    background: var(--dark);
+    color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.booking-search-wrapper input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.12);
+}
+
+.form-group select option {
+    background: var(--dark);
+    color: var(--white);
+}
+
+.form-buttons {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.form-buttons button {
+    padding: 11px 24px;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#save-movie {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+#save-movie:hover {
+    background: var(--gold-light);
+}
+
+#reset-movie {
+    background: transparent;
+    color: var(--gold);
+}
+
+#reset-movie:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+/* TABLES */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: var(--dark);
+}
+
+th,
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+th {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+td {
+    color: var(--white);
+}
+
+tbody tr:hover {
+    background: var(--card-light);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* TABLE ACTION BUTTONS */
+
+td button {
+    padding: 7px 11px;
+    margin: 3px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+td button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+/* Common action button styling */
+
+.edit-btn {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+.delete-btn,
+.cancel-btn {
+    background: var(--red);
+    color: white;
+}
+
+.confirm-btn {
+    background: var(--green);
+    color: white;
+}
+
+/* BOOKING SEARCH */
+
+.booking-search-wrapper {
+    max-width: 500px;
+    margin-bottom: 20px;
+}
+
+.booking-search-wrapper input {
+    width: 100%;
+}
+
+/* ADMIN MESSAGE */
+
+.admin-message {
+    display: none;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.admin-message.success {
+    display: block;
+    background: rgba(57, 184, 120, 0.12);
+    border: 1px solid var(--green);
+    color: #8DE2B5;
+}
+
+.admin-message.error {
+    display: block;
+    background: rgba(224, 82, 82, 0.12);
+    border: 1px solid var(--red);
+    color: #FF9999;
+}
+
+/* FOOTER */
+
+.admin-footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 50px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .stats-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-container {
+        width: 94%;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-header {
+        padding: 15px 4%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-nav {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .admin-container {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-section {
+        padding: 16px;
+    }
+
+    #movie-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons button {
+        width: 100%;
+    }
+
+    .admin-container h2 {
+        font-size: 20px;
+    }
+}
+
+/* Additional backend management sections use the GitHub admin theme. */
+#branch-form,#hall-form,#show-form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.admin-note {color:var(--muted);font-size:14px;margin:0 0 16px;}
+.form-buttons .gold-button {background:var(--gold);color:var(--dark);}
+.form-buttons .secondary-button {background:transparent;color:var(--gold);}
+.schedule-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center;margin-top:16px;}
+#admin-message:not(:empty){position:sticky;top:12px;z-index:10;background:var(--card);}
+td small{color:var(--muted);}
+button:disabled{opacity:.5;cursor:not-allowed;}
+@media(max-width:650px){#branch-form,#hall-form,#show-form{grid-template-columns:1fr}.schedule-filters{grid-template-columns:1fr 1fr}}
+
+.poster-picker img {width:100px;max-height:150px;object-fit:contain;border:1px solid #39304f;border-radius:6px;background:#100d24;margin-top:8px;}
+input[type=time],input[type=date]{color-scheme:dark;}
